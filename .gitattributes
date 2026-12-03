@@ -1,0 +1,12 @@
+# Normalise automatiquement les fins de ligne
+* text=auto
+
+# Force l'utilisation de LF pour les fichiers de code source
+*.c text eol=lf
+*.cpp text eol=lf
+*.h text eol=lf
+*.ino text eol=lf
+
+# Force l'utilisation de CRLF pour les fichiers spécifiques à Windows
+*.bat text eol=crlf
+*.cmd text eol=crlf

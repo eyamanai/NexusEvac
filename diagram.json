@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "author": "eya manai",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -1.14, "left": 54.5, "attrs": {} },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -17.7,
+      "left": -215.3,
+      "rotate": 270,
+      "attrs": { "distance": "142" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -34.45,
+      "left": 28.8,
+      "attrs": { "value": "1000" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:GND.2", "ultrasonic1:GND", "black", [ "h94.34", "v-75.66", "h-332.4" ] ],
+    [ "ultrasonic1:TRIG", "esp:5", "green", [ "h54", "v187.8", "h220.8", "v-105.6" ] ],
+    [ "ultrasonic1:VCC", "esp:5V", "red", [ "h111.6", "v158.6" ] ],
+    [ "esp:19", "r1:2", "green", [ "h65.54", "v-85.26" ] ],
+    [ "r1:1", "ultrasonic1:ECHO", "green", [ "v0", "h-57.6", "v48" ] ]
+  ],
+  "dependencies": {}
+}
