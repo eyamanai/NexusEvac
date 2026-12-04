@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "author": "Rania Bh",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 76.8, "left": -321.56, "attrs": {} },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": 22.34,
+      "left": -585.37,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": 173.1,
+      "left": -552.6,
+      "attrs": { "temperature": "57.1", "humidity": "69.5" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 98.4,
+      "left": -756.6,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v28.8", "h96", "v-230.4" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v0", "h86.4", "v-76.8" ] ],
+    [ "dht1:SDA", "esp:4", "green", [ "v57.6", "h326.5", "v-124.8" ] ],
+    [ "oled1:VCC", "esp:3V3", "red", [ "v-28.8", "h201.75", "v105.6" ] ],
+    [ "oled1:GND", "esp:GND.1", "black", [ "v-9.6", "h211.2", "v211.2" ] ],
+    [ "oled1:SCL", "esp:22", "green", [ "v9.6", "h336.3", "v86.4" ] ],
+    [ "oled1:SDA", "esp:21", "green", [ "v-19.2", "h374.47", "v115.2" ] ],
+    [ "bz1:1", "esp:GND.1", "green", [ "v211.2", "h393.6", "v-163.2" ] ],
+    [ "bz1:2", "esp:25", "green", [ "v19.2", "h66.8", "v-38.4", "h288", "v19.2" ] ]
+  ],
+  "dependencies": {}
+}
