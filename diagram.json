@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "author": "Ons Chikhaoui",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir1", "top": 23.2, "left": -151.38, "attrs": {} },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 157,
+      "left": -77.65,
+      "rotate": 270,
+      "attrs": { "value": "1000" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "pir1:VCC", "esp:5V", "red", [ "v86.4", "h115.2" ] ],
+    [ "pir1:OUT", "r1:2", "green", [ "v9.6", "h-0.14", "v0", "h57.6", "v9.6" ] ],
+    [
+      "r1:2",
+      "esp:27",
+      "green",
+      [ "h-0.85", "v-8.95", "h0", "v0", "h0", "v0", "h0", "v0", "h48" ]
+    ],
+    [ "pir1:GND", "r1:1", "black", [ "v76.8", "h47.74" ] ],
+    [ "r1:1", "esp:GND.1", "green", [ "h38.4", "v-38.4" ] ]
+  ],
+  "dependencies": {}
+}
